@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NORT — Light Cycles</title>
+  <link rel="stylesheet" href="nort.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="crt-scanlines" aria-hidden="true"></div>
+
+  <div class="game-frame">
+    <header class="nort-header">
+      <a href="index.html" class="back-link">← EXIT GRID</a>
+      <h1 class="nort-title">NORT</h1>
+      <p class="nort-subtitle">LIGHT CYCLES • DIGITAL FRONTIER</p>
+      <div class="hud">
+        <span class="hud-score">SCORE: <span id="score">0</span></span>
+        <span class="hud-lives">LIVES: <span id="lives">3</span></span>
+      </div>
+    </header>
+
+    <main class="arena-row">
+      <div class="arena-wrap">
+        <div class="arena-glow"></div>
+        <canvas id="game-canvas" width="600" height="480" aria-label="Retro Nort — neon grid, light cycles game arena"></canvas>
+        <div id="start-screen" class="overlay">
+          <p class="overlay-title">INSERT COIN</p>
+          <p class="overlay-instructions">ARROW KEYS — MOVE</p>
+          <p class="overlay-instructions">AVOID WALLS & TRAILS</p>
+          <button type="button" id="start-btn" class="start-btn">[ 1P START ]</button>
+        </div>
+        <div id="game-over-screen" class="overlay hidden">
+          <p class="overlay-title game-over-text">GAME OVER</p>
+          <p class="overlay-score">SCORE: <span id="final-score">0</span></p>
+          <div id="initials-prompt" class="initials-prompt hidden">
+            <p class="initials-label">NEW HIGH SCORE — ENTER INITIALS</p>
+            <div class="initials-inputs">
+              <input type="text" id="init-1" maxlength="1" inputmode="text" aria-label="First initial">
+              <input type="text" id="init-2" maxlength="1" inputmode="text" aria-label="Second initial">
+              <input type="text" id="init-3" maxlength="1" inputmode="text" aria-label="Third initial">
+            </div>
+          </div>
+          <button type="button" id="restart-btn" class="start-btn">[ PLAY AGAIN ]</button>
+        </div>
+      </div>
+      <aside class="high-score-panel">
+        <p class="high-score-label">HIGH SCORE</p>
+        <p class="high-score-initials" id="high-score-initials">---</p>
+        <p class="high-score-value" id="high-score">0</p>
+      </aside>
+    </main>
+
+    <footer class="nort-footer">
+      <p>© GRID — END OF LINE</p>
+    </footer>
+  </div>
+
+  <script src="nort.js"></script>
+</body>
+</html>
